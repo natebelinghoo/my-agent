@@ -6,7 +6,9 @@ def _tool(name, desc, props):
             "description": desc,
             "parameters": {
                 "type": "object",
-                "properties": {k: {"type": "string", "description": v} for k, v in props.items()},
+                "properties": {
+                    k: {"type": "string", "description": v} for k, v in props.items()
+                },
                 "required": list(props),
             },
         },
