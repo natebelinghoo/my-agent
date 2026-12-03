@@ -25,7 +25,7 @@ def run(user_input, messages) -> None:
 
     for _ in range(MAX_STEPS):
         resp = client.chat.completions.create(
-            model=model, messages=messages, tool=get_schemas()
+            model=model, messages=messages, tools=get_schemas()
         )
         msg = resp.choices[0].message
         messages.append(msg.model_dump(exclude_none=True))
