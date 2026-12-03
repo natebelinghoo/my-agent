@@ -1,0 +1,7 @@
+# Python 字节码 / 编译缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+.env
+.venv/
