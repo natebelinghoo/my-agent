@@ -3,7 +3,8 @@ import json
 import os
 
 from openai import OpenAI
-from tool.tools import get_schemas, execute
+
+from tool.tools import execute, get_schemas
 
 client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY"),
