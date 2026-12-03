@@ -29,7 +29,7 @@ def execute(name, args):
         return f"Error: 不存在工具'{name}'，可用的工具: {', '.join(TOOLS)}"
     try:
         result = str(TOOLS[name]["func"](**args))
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         return f"Error: {type(e).__name__}: {e}"
     if len(result) > MAX_OUTPUT:
         return result[:MAX_OUTPUT] + f"\n...(已截断，共 {len(result)} 字符)"
