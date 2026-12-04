@@ -19,5 +19,22 @@ class Risk(Enum):
 TOOL_RISK = {
     "list_dir": Risk.SAFE,
     "read_file": Risk.SAFE,
-    
+    "write_file": Risk.CONFIRM,
+    "run_shell": Risk.CONFIRM,
+    "fetch_url": Risk.CONFIRM
 }
+
+REMEMBERABLE={"write_file"}
+
+SHELL_DENY_PATTERNS=[
+    r"\brm\s+(-[a-zA-Z]*[rf][a-zA-Z]*\s+)+(/|~|\*)",  # rm -rf / ~ *
+    r"\bsudo\b",
+    r"\bmkfs\b",
+    r"\bdd\s+if=",
+    r":\(\)\s*\{",                                    # fork bomb
+    r"(curl|wget)\b.*\|\s*(sh|bash)\b",               # curl ... | sh
+    r">\s*/dev/sd",
+]
+
+def resolve_in_workspace()->Path|None:
+    
